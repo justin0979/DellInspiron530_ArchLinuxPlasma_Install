@@ -78,7 +78,8 @@ The `git clone` here uses for `ssh` setup.
 - [nerdtree](https://github.com/preservim/nerdtree)
   - `git clone git@github.com:preservim/nerdtree.git`
 - [rust.vim](https://github.com/rust-lang/rust.vim) <br />
-   auto format rust files on save
+   auto format rust files on save <br />
+   Place `let g:rustfmt_autosave = 1` in `~/.vimrc`
   - `git clone git@github.com:rust-lang/rust.vim.git`
 - [vim-airline](https://github.com/vim-airline/vim-airline)
   - `git clone git@github.com:vim-airline/vim-airline.git`
