@@ -1,11 +1,13 @@
 #
 # ~/.bashrc
+# functions are at the bottom of file
 #
 
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
 NOCOL='\033[00m'
+RED='\033[00;31m'
 GREEN='\033[00;32m'
 #LGREEN='\033[01;32m'
 LGREEN='\e[38;5;119m'
@@ -95,3 +97,29 @@ unset __conda_setup
 
 PATH="$HOME/.local/bin:$PATH"
 . "$HOME/.cargo/env"
+
+# type `rust` in command line to cd to rust directory in Projects.
+# type `rust hello_world` in command line to cd to hello_world dir in rust dir
+rust() {
+  local DIR=$1
+  local BASE=~/Projects/rust
+
+  if [[ -n $DIR && -d $BASE/$DIR ]]; then
+    cd "$BASE/$DIR" && ls -lah
+  else
+    [[ -n $DIR ]] && echo -e "${RED}Directory '$DIR' does not exist.${NOCOL}"
+    cd "$BASE" && ls
+  fi
+}
+
+# autocomplete for contents in rust.
+# e.g., if going to directory hello_world, just type: rust hel <TAB>
+_rust_complete() {
+  local cur="${COMP_WORDS[COMP_CWORD]}"
+  local base=~/Projects/rust
+
+  # Find matching directories inside ~/Projects/rust
+  COMPREPLY=( $(compgen -W "$(ls -l "$base" 2>/dev/null)" -- "$cur") )
+}
+
+complete -F _rust_complete rust
